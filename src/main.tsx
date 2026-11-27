@@ -9,10 +9,17 @@ async function enableMocking() {
   await worker.start({ onUnhandledFrame: 'bypass' })
 }
 
-enableMocking().then(() => {
+function renderApp() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />
     </StrictMode>,
   )
-})
+}
+
+enableMocking()
+  .catch((error: unknown) => {
+    // Render anyway so the UI shows its own load-error state instead of a blank page.
+    console.error('Mock Service Worker failed to start; API requests will not be mocked.', error)
+  })
+  .then(renderApp)

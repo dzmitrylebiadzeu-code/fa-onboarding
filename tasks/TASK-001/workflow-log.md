@@ -22,6 +22,7 @@ Active work started: `27.11.2026, 09:53`
 | `11:45` | `main session (no role)` | `P4` | `D1 approval recorded in implementation-plan.md` | `accept` | `coder` |
 | `12:03` | `coder` | `P5` | `Implemented per plan, D1 packages only` | `accept` | `code-reviewer` |
 | `13:07` | `code-reviewer` | `P6` | `review.md: NEEDS-CHANGES - 3 should-fix - 1, 6 minor, test gaps.` | `accept as self-review; fix 1–3 and 4; keep 5 (low impact), 6 (harmless, not registered in prod), 7 (plan doc only, code correct), 8 (cosmetic), 9 and test gaps (behavior correct, full coverage not required)` | `coder (fix 1–4)` |
+| `13:24` | `coder` | `P7` | `Findings 1–4 fixed in 4 files` | `accept` | `manual browser check` |
 
 Add one row for each role invocation or important correction. Preserve each prompt exactly, but do not copy full role responses into this file.
 
@@ -85,6 +86,12 @@ Do not go out of scope of the requirements doc. Do not touch the code which is n
 
 ```
 /code-reviewer Review last commit, agaings @tasks/TASK-001/requirements.md and @tasks/TASK-001/implementation-plan.md. Give me a report with all points which can be improved. You are allowed only read and not write. Stop when you give me a report you must STOP
+```
+
+### P7
+
+```
+/coder The review doc is here @tasks/TASK-001/review.md. Fix findings 1, 2, 3, 4. Do not touch other findings. Then STOP and send a report. + results of npm run test, lint and build. Do not call code-reviewer and verify
 ```
 
 ## Manual Browser Observation

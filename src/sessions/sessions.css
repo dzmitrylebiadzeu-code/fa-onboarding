@@ -1,4 +1,6 @@
 .sessions-page {
+  /* Error text colour: ≥ 4.5:1 contrast on the light and dark page backgrounds from index.css. */
+  --sessions-error: #c62828;
   box-sizing: border-box;
   width: 100%;
   max-width: 720px;
@@ -59,8 +61,14 @@
 .sessions-field-error,
 .sessions-form-error {
   margin: 0;
-  color: #c62828;
+  color: var(--sessions-error);
   font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sessions-page {
+    --sessions-error: #ff8a80;
+  }
 }
 
 .sessions-list {

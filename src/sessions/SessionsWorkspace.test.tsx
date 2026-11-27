@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, getDefaultNormalizer, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
@@ -35,10 +35,56 @@ describe('SessionsWorkspace', () => {
     await user.click(within(form).getByRole('button', { name: 'Create session' }))
 
     const list = screen.getByRole('list', { name: 'Sessions' })
-    const titleEl = await within(list).findByText('Onboarding workshop')
+    // Exact match (no default trimming) proves the title was sent trimmed (CRT-5);
+    // the mock echoes the submitted title back.
+    const titleEl = await within(list).findByText('Onboarding workshop', {
+      normalizer: getDefaultNormalizer({ trim: false, collapseWhitespace: false }),
+    })
     const item = titleEl.closest('li')
     expect(item).not.toBeNull()
     expect(within(item as HTMLElement).getByText('Scheduled')).toBeInTheDocument()
+    expect(screen.queryByRole('form', { name: 'New session' })).not.toBeInTheDocument()
+  })
+
+  it('disables Cancel while the create request is pending', async () => {
+    let releaseRequest!: () => void
+    const requestReleased = new Promise<void>((resolve) => {
+      releaseRequest = resolve
+    })
+    server.use(
+      http.post(
+        SESSIONS_ENDPOINT,
+        async () => {
+          await requestReleased
+          return HttpResponse.json(
+            {
+              id: 's-held',
+              title: 'Held session',
+              status: 'scheduled',
+              startsAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+            },
+            { status: 201 },
+          )
+        },
+        { once: true },
+      ),
+    )
+    const { user } = await renderLoaded()
+
+    await user.click(screen.getByRole('button', { name: 'New session' }))
+    const form = screen.getByRole('form', { name: 'New session' })
+    await user.type(within(form).getByLabelText('Title'), 'Held session')
+    fireEvent.change(within(form).getByLabelText('Start date and time'), {
+      target: { value: tomorrowLocalValue() },
+    })
+    await user.click(within(form).getByRole('button', { name: 'Create session' }))
+
+    expect(await within(form).findByRole('button', { name: 'Creating…' })).toBeDisabled()
+    expect(within(form).getByRole('button', { name: 'Cancel' })).toBeDisabled()
+
+    releaseRequest()
+    const list = screen.getByRole('list', { name: 'Sessions' })
+    expect(await within(list).findByText('Held session')).toBeInTheDocument()
     expect(screen.queryByRole('form', { name: 'New session' })).not.toBeInTheDocument()
   })
 
