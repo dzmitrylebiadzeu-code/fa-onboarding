@@ -18,6 +18,8 @@ Active work started: `27.11.2026, 09:53`
 | --- | --- | --- | --- | --- | --- |
 | `10:23` | `requirements-analyst` | `P1` | `requirements.md is created, TST-2/MOCK-2 links to test-stack which does not exist` | `correct` | `requirements-analyst` |
 | `10:41` | `requirements-analyst` | `P2` | `TST-2/MOCK-2 corrected, fact F6 and Gaps row added, nothing else changed` | `accept` | `writing-plans` |
+| `11:43` | `writing-plans` | `P3` | `implementation-plan.md created` | `accept, approve D1 and defaults` | `record D1 approval` |
+| `11:45` | `main session (no role)` | `P4` | `D1 approval recorded in implementation-plan.md` | `accept` | `coder` |
 
 Add one row for each role invocation or important correction. Preserve each prompt exactly, but do not copy full role responses into this file.
 
@@ -52,6 +54,21 @@ In the end of the task you must make here small report:
 
 ```
 /requirements-analyst Accept your suggestions. But here I need to correct you, package.json has no test-runner, no test libs and no mocks. Correct TST-2, MOCK-2 in @tasks/TASK-001/requirements.md  based on that fact and add it to Facts or Gaps. Don't touch the rest. STOP
+```
+
+### P3
+
+```
+/writing-plans Read @tasks/TASK-001/requirements.md & @tasks/TASK-001/TASK.md. You need to provide me with te plan and recommendations about test stack and mocks with explanation which test and how to start it. Put it here @tasks/TASK-001/implementation-plan.md. You are not allowed to write code, load dependencies, work out of scope of requirements.md and Optional
+Then STOP and provide me with report, do not call coder role
+```
+
+### P4
+
+Sent to the main Claude Code session without a role command; it updated the D1 status in the plan.
+
+```
+accept, D1 is approved
 ```
 
 ## Manual Browser Observation
