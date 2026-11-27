@@ -20,6 +20,8 @@ Active work started: `27.11.2026, 09:53`
 | `10:41` | `requirements-analyst` | `P2` | `TST-2/MOCK-2 corrected, fact F6 and Gaps row added, nothing else changed` | `accept` | `writing-plans` |
 | `11:43` | `writing-plans` | `P3` | `implementation-plan.md created` | `accept, approve D1 and defaults` | `record D1 approval` |
 | `11:45` | `main session (no role)` | `P4` | `D1 approval recorded in implementation-plan.md` | `accept` | `coder` |
+| `12:03` | `coder` | `P5` | `Implemented per plan, D1 packages only` | `accept` | `code-reviewer` |
+| `13:07` | `code-reviewer` | `P6` | `review.md: NEEDS-CHANGES - 3 should-fix - 1, 6 minor, test gaps.` | `accept as self-review; fix 1–3 and 4; keep 5 (low impact), 6 (harmless, not registered in prod), 7 (plan doc only, code correct), 8 (cosmetic), 9 and test gaps (behavior correct, full coverage not required)` | `coder (fix 1–4)` |
 
 Add one row for each role invocation or important correction. Preserve each prompt exactly, but do not copy full role responses into this file.
 
@@ -69,6 +71,20 @@ Sent to the main Claude Code session without a role command; it updated the D1 s
 
 ```
 accept, D1 is approved
+```
+
+### P5
+
+```
+/coder Read @tasks/TASK-001/implementation-plan.md and @tasks/TASK-001/requirements.md. D1 is approved. You can load only these packages. Defaults are accepted. You need to implement the functionality based on plan, load all necessary deps. Test T1 is necessary, T2 and T3 are not.
+
+Do not go out of scope of the requirements doc. Do not touch the code which is not related to the task. Then STOP and provide me with what was done and wchch files was touched. The results of npm test, npm run lint and npm run build. Do not launch code-reviewer role
+```
+
+### P6
+
+```
+/code-reviewer Review last commit, agaings @tasks/TASK-001/requirements.md and @tasks/TASK-001/implementation-plan.md. Give me a report with all points which can be improved. You are allowed only read and not write. Stop when you give me a report you must STOP
 ```
 
 ## Manual Browser Observation
