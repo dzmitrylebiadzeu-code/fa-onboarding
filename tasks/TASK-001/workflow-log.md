@@ -23,6 +23,8 @@ Active work started: `27.11.2026, 09:53`
 | `12:03` | `coder` | `P5` | `Implemented per plan, D1 packages only` | `accept` | `code-reviewer` |
 | `13:07` | `code-reviewer` | `P6` | `review.md: NEEDS-CHANGES - 3 should-fix - 1, 6 minor, test gaps.` | `accept as self-review; fix 1–3 and 4; keep 5 (low impact), 6 (harmless, not registered in prod), 7 (plan doc only, code correct), 8 (cosmetic), 9 and test gaps (behavior correct, full coverage not required)` | `coder (fix 1–4)` |
 | `13:24` | `coder` | `P7` | `Findings 1–4 fixed in 4 files` | `accept` | `manual browser check` |
+| `—` | `manual browser check (developer)` | `—` | `list, filter, create, validation and dark mode exercised; see Manual Browser Observation` | `main flow works` | `verify` |
+| `13:51` | `verify` | `P8` | `verification.md: PASS — npm run test (exit 0, 4/4), npm run lint (exit 0), npm run build (exit 0); no failures; not-checked items listed` | `accept` | `submit` |
 
 Add one row for each role invocation or important correction. Preserve each prompt exactly, but do not copy full role responses into this file.
 
@@ -77,7 +79,7 @@ accept, D1 is approved
 ### P5
 
 ```
-/coder Read @tasks/TASK-001/implementation-plan.md and @tasks/TASK-001/requirements.md. D1 is approved. You can load only these packages. Defaults are accepted. You need to implement the functionality based on plan, load all necessary deps. Test T1 is necessary, T2 and T3 are not.
+/coder Read @tasks/TASK-001/implementation-plan.md and @tasks/TASK-001/requirements.md. D1 is approved. You can load only these packages. Defaults are accepted. You need to implement the functionality based on plan, load all necessary deps. Test T1 is necessary, T2 and T3 are not, but worth doing.
 
 Do not go out of scope of the requirements doc. Do not touch the code which is not related to the task. Then STOP and provide me with what was done and wchch files was touched. The results of npm test, npm run lint and npm run build. Do not launch code-reviewer role
 ```
@@ -94,14 +96,20 @@ Do not go out of scope of the requirements doc. Do not touch the code which is n
 /coder The review doc is here @tasks/TASK-001/review.md. Fix findings 1, 2, 3, 4. Do not touch other findings. Then STOP and send a report. + results of npm run test, lint and build. Do not call code-reviewer and verify
 ```
 
+### P8
+
+```
+/verify Check @tasks/TASK-001/ and verify the whole flow. Run npm run test, build and lint. Say directly what what is not checked. Write the output in tasks/TASK-001/verification.md. Do not fix or change anything. STOP after the verdict. Per each command: the exit code and the result, failures listed separately
+```
+
 ## Manual Browser Observation
 
-- Command and URL: `<actual command and discovered URL>`
-- Flow exercised: `<list -> filter -> create>`
-- Observed result: `<what actually happened>`
-- Unverified or incomplete behavior: `<none or short list>`
+- Command and URL: `npm run dev` → `http://localhost:5173`
+- Flow exercised: `list -> filter -> create`, plus validation and dark mode
+- Observed result: `"Loading…" shown, then all 4 seeded sessions listed. Filter Completed → 1 session. Created session "TEST" with a future date: "Creating…" shown, session appeared, list showed 5 sessions with filter All. Invalid input showed a validation error. Dark mode checked: everything works.`
+- Unverified or incomplete behavior: `list request-error state not triggered manually (no UI toggle; covered by automated test T3); mock start failure (review finding 4) not exercised`
 
 ## Completion
 
-- Active work finished: `<timestamp>`
-- Known limitations: `<short list>`
+- Active work finished: `27.11.2026, 13:53`
+- Known limitations: `review was a self-review (reviewer saw the session where the code was written); minor review findings 5–9 left by decision (reasons in the 13:07 row); no automated tests for validation edge cases, failed save, double submit, empty and loading states; list load error and mock start failure not checked manually (load error covered by test T3); Codex hooks remain PENDING_ACTIVATION (Codex not used)`
